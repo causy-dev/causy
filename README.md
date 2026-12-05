@@ -105,7 +105,7 @@ poetry install
 
 Execute tests
 ```bash
-poetry run python -m unittest
+poetry run pytest
 ```
 Funded by the Prototype Fund from March 2024 until September 2024
 

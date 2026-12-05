@@ -1,6 +1,6 @@
 test:
-	poetry run python -m unittest
+	poetry run pytest
 
 coverage:
-	poetry run coverage run -m unittest
+	poetry run coverage run -m pytest
 	poetry run coverage report -m
