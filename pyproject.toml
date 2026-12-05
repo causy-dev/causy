@@ -10,7 +10,7 @@ include = ["pyproject.toml", "README.md", "LICENSE", "causy", "causy/static/*", 
 [tool.poetry.dependencies]
 python = "^3.10"
 scipy = "^1.14"
-typer = {extras = ["all"], version = "^0.12.3"}
+typer = ">=0.16.0"
 torch = "^2.4"
 fastapi = "^0.112.0"
 uvicorn = "^0.30.5"
