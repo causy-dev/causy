@@ -270,29 +270,31 @@
 </span><span id="L-151"><a href="#L-151"><span class="linenos">151</span></a>
 </span><span id="L-152"><a href="#L-152"><span class="linenos">152</span></a><span class="k">class</span><span class="w"> </span><span class="nc">BiDirectedEdge</span><span class="p">(</span><span class="n">EdgeTypeInterface</span><span class="p">,</span> <span class="n">Generic</span><span class="p">[</span><span class="n">EdgeTypeInterfaceType</span><span class="p">]):</span>
 </span><span id="L-153"><a href="#L-153"><span class="linenos">153</span></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">EdgeTypeEnum</span><span class="o">.</span><span class="n">BIDIRECTED</span><span class="o">.</span><span class="n">name</span>
-</span><span id="L-154"><a href="#L-154"><span class="linenos">154</span></a>    <span class="n">IS_DIRECTED</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># This is a bi-directed edge - so it is not directed in the traditional sense</span>
-</span><span id="L-155"><a href="#L-155"><span class="linenos">155</span></a>    <span class="n">STR_REPRESENTATION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"&lt;-&gt;"</span>  <span class="c1"># u &lt;-&gt; v</span>
-</span><span id="L-156"><a href="#L-156"><span class="linenos">156</span></a>
-</span><span id="L-157"><a href="#L-157"><span class="linenos">157</span></a>
-</span><span id="L-158"><a href="#L-158"><span class="linenos">158</span></a><span class="k">class</span><span class="w"> </span><span class="nc">BiDirectedEdgeUIConfig</span><span class="p">(</span><span class="n">EdgeTypeConfig</span><span class="p">):</span>
-</span><span id="L-159"><a href="#L-159"><span class="linenos">159</span></a>    <span class="n">edge_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">BiDirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
-</span><span id="L-160"><a href="#L-160"><span class="linenos">160</span></a>
-</span><span id="L-161"><a href="#L-161"><span class="linenos">161</span></a>    <span class="n">default_ui_config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">EdgeUIConfig</span><span class="p">]</span> <span class="o">=</span> <span class="n">EdgeUIConfig</span><span class="p">(</span>
-</span><span id="L-162"><a href="#L-162"><span class="linenos">162</span></a>        <span class="n">label_field</span><span class="o">=</span><span class="s2">"direct_effect"</span><span class="p">,</span>
-</span><span id="L-163"><a href="#L-163"><span class="linenos">163</span></a>        <span class="n">color</span><span class="o">=</span><span class="s2">"#333"</span><span class="p">,</span>
-</span><span id="L-164"><a href="#L-164"><span class="linenos">164</span></a>        <span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-</span><span id="L-165"><a href="#L-165"><span class="linenos">165</span></a>        <span class="n">style</span><span class="o">=</span><span class="s2">"solid"</span><span class="p">,</span>
-</span><span id="L-166"><a href="#L-166"><span class="linenos">166</span></a>        <span class="n">animated</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="L-167"><a href="#L-167"><span class="linenos">167</span></a>        <span class="n">marker_start</span><span class="o">=</span><span class="s2">"ArrowClosed"</span><span class="p">,</span>
-</span><span id="L-168"><a href="#L-168"><span class="linenos">168</span></a>        <span class="n">marker_end</span><span class="o">=</span><span class="s2">"ArrowClosed"</span><span class="p">,</span>
-</span><span id="L-169"><a href="#L-169"><span class="linenos">169</span></a>    <span class="p">)</span>
-</span><span id="L-170"><a href="#L-170"><span class="linenos">170</span></a>
-</span><span id="L-171"><a href="#L-171"><span class="linenos">171</span></a>
-</span><span id="L-172"><a href="#L-172"><span class="linenos">172</span></a><span class="n">EDGE_TYPES</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="L-173"><a href="#L-173"><span class="linenos">173</span></a>    <span class="n">DirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">DirectedEdge</span><span class="p">,</span>
-</span><span id="L-174"><a href="#L-174"><span class="linenos">174</span></a>    <span class="n">UndirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">UndirectedEdge</span><span class="p">,</span>
-</span><span id="L-175"><a href="#L-175"><span class="linenos">175</span></a>    <span class="n">BiDirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">BiDirectedEdge</span><span class="p">,</span>
-</span><span id="L-176"><a href="#L-176"><span class="linenos">176</span></a><span class="p">}</span>
+</span><span id="L-154"><a href="#L-154"><span class="linenos">154</span></a>    <span class="n">IS_DIRECTED</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="L-155"><a href="#L-155"><span class="linenos">155</span></a>        <span class="kc">False</span>  <span class="c1"># This is a bi-directed edge - so it is not directed in the traditional sense</span>
+</span><span id="L-156"><a href="#L-156"><span class="linenos">156</span></a>    <span class="p">)</span>
+</span><span id="L-157"><a href="#L-157"><span class="linenos">157</span></a>    <span class="n">STR_REPRESENTATION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"&lt;-&gt;"</span>  <span class="c1"># u &lt;-&gt; v</span>
+</span><span id="L-158"><a href="#L-158"><span class="linenos">158</span></a>
+</span><span id="L-159"><a href="#L-159"><span class="linenos">159</span></a>
+</span><span id="L-160"><a href="#L-160"><span class="linenos">160</span></a><span class="k">class</span><span class="w"> </span><span class="nc">BiDirectedEdgeUIConfig</span><span class="p">(</span><span class="n">EdgeTypeConfig</span><span class="p">):</span>
+</span><span id="L-161"><a href="#L-161"><span class="linenos">161</span></a>    <span class="n">edge_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">BiDirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
+</span><span id="L-162"><a href="#L-162"><span class="linenos">162</span></a>
+</span><span id="L-163"><a href="#L-163"><span class="linenos">163</span></a>    <span class="n">default_ui_config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">EdgeUIConfig</span><span class="p">]</span> <span class="o">=</span> <span class="n">EdgeUIConfig</span><span class="p">(</span>
+</span><span id="L-164"><a href="#L-164"><span class="linenos">164</span></a>        <span class="n">label_field</span><span class="o">=</span><span class="s2">"direct_effect"</span><span class="p">,</span>
+</span><span id="L-165"><a href="#L-165"><span class="linenos">165</span></a>        <span class="n">color</span><span class="o">=</span><span class="s2">"#333"</span><span class="p">,</span>
+</span><span id="L-166"><a href="#L-166"><span class="linenos">166</span></a>        <span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+</span><span id="L-167"><a href="#L-167"><span class="linenos">167</span></a>        <span class="n">style</span><span class="o">=</span><span class="s2">"solid"</span><span class="p">,</span>
+</span><span id="L-168"><a href="#L-168"><span class="linenos">168</span></a>        <span class="n">animated</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="L-169"><a href="#L-169"><span class="linenos">169</span></a>        <span class="n">marker_start</span><span class="o">=</span><span class="s2">"ArrowClosed"</span><span class="p">,</span>
+</span><span id="L-170"><a href="#L-170"><span class="linenos">170</span></a>        <span class="n">marker_end</span><span class="o">=</span><span class="s2">"ArrowClosed"</span><span class="p">,</span>
+</span><span id="L-171"><a href="#L-171"><span class="linenos">171</span></a>    <span class="p">)</span>
+</span><span id="L-172"><a href="#L-172"><span class="linenos">172</span></a>
+</span><span id="L-173"><a href="#L-173"><span class="linenos">173</span></a>
+</span><span id="L-174"><a href="#L-174"><span class="linenos">174</span></a><span class="n">EDGE_TYPES</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="L-175"><a href="#L-175"><span class="linenos">175</span></a>    <span class="n">DirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">DirectedEdge</span><span class="p">,</span>
+</span><span id="L-176"><a href="#L-176"><span class="linenos">176</span></a>    <span class="n">UndirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">UndirectedEdge</span><span class="p">,</span>
+</span><span id="L-177"><a href="#L-177"><span class="linenos">177</span></a>    <span class="n">BiDirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">BiDirectedEdge</span><span class="p">,</span>
+</span><span id="L-178"><a href="#L-178"><span class="linenos">178</span></a><span class="p">}</span>
 </span></pre></div>
 
 
@@ -744,8 +746,10 @@ __pydantic_private__: Values of private attributes set on the model instance.
     <a class="headerlink" href="#BiDirectedEdge"></a>
             <div class="pdoc-code codehilite"><pre><span></span><span id="BiDirectedEdge-153"><a href="#BiDirectedEdge-153"><span class="linenos">153</span></a><span class="k">class</span><span class="w"> </span><span class="nc">BiDirectedEdge</span><span class="p">(</span><span class="n">EdgeTypeInterface</span><span class="p">,</span> <span class="n">Generic</span><span class="p">[</span><span class="n">EdgeTypeInterfaceType</span><span class="p">]):</span>
 </span><span id="BiDirectedEdge-154"><a href="#BiDirectedEdge-154"><span class="linenos">154</span></a>    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">EdgeTypeEnum</span><span class="o">.</span><span class="n">BIDIRECTED</span><span class="o">.</span><span class="n">name</span>
-</span><span id="BiDirectedEdge-155"><a href="#BiDirectedEdge-155"><span class="linenos">155</span></a>    <span class="n">IS_DIRECTED</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># This is a bi-directed edge - so it is not directed in the traditional sense</span>
-</span><span id="BiDirectedEdge-156"><a href="#BiDirectedEdge-156"><span class="linenos">156</span></a>    <span class="n">STR_REPRESENTATION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"&lt;-&gt;"</span>  <span class="c1"># u &lt;-&gt; v</span>
+</span><span id="BiDirectedEdge-155"><a href="#BiDirectedEdge-155"><span class="linenos">155</span></a>    <span class="n">IS_DIRECTED</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="BiDirectedEdge-156"><a href="#BiDirectedEdge-156"><span class="linenos">156</span></a>        <span class="kc">False</span>  <span class="c1"># This is a bi-directed edge - so it is not directed in the traditional sense</span>
+</span><span id="BiDirectedEdge-157"><a href="#BiDirectedEdge-157"><span class="linenos">157</span></a>    <span class="p">)</span>
+</span><span id="BiDirectedEdge-158"><a href="#BiDirectedEdge-158"><span class="linenos">158</span></a>    <span class="n">STR_REPRESENTATION</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"&lt;-&gt;"</span>  <span class="c1"># u &lt;-&gt; v</span>
 </span></pre></div>
 
 
@@ -786,18 +790,18 @@ An edge type is defined by a name</p>
 
     </div>
     <a class="headerlink" href="#BiDirectedEdgeUIConfig"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="BiDirectedEdgeUIConfig-159"><a href="#BiDirectedEdgeUIConfig-159"><span class="linenos">159</span></a><span class="k">class</span><span class="w"> </span><span class="nc">BiDirectedEdgeUIConfig</span><span class="p">(</span><span class="n">EdgeTypeConfig</span><span class="p">):</span>
-</span><span id="BiDirectedEdgeUIConfig-160"><a href="#BiDirectedEdgeUIConfig-160"><span class="linenos">160</span></a>    <span class="n">edge_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">BiDirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
-</span><span id="BiDirectedEdgeUIConfig-161"><a href="#BiDirectedEdgeUIConfig-161"><span class="linenos">161</span></a>
-</span><span id="BiDirectedEdgeUIConfig-162"><a href="#BiDirectedEdgeUIConfig-162"><span class="linenos">162</span></a>    <span class="n">default_ui_config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">EdgeUIConfig</span><span class="p">]</span> <span class="o">=</span> <span class="n">EdgeUIConfig</span><span class="p">(</span>
-</span><span id="BiDirectedEdgeUIConfig-163"><a href="#BiDirectedEdgeUIConfig-163"><span class="linenos">163</span></a>        <span class="n">label_field</span><span class="o">=</span><span class="s2">"direct_effect"</span><span class="p">,</span>
-</span><span id="BiDirectedEdgeUIConfig-164"><a href="#BiDirectedEdgeUIConfig-164"><span class="linenos">164</span></a>        <span class="n">color</span><span class="o">=</span><span class="s2">"#333"</span><span class="p">,</span>
-</span><span id="BiDirectedEdgeUIConfig-165"><a href="#BiDirectedEdgeUIConfig-165"><span class="linenos">165</span></a>        <span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
-</span><span id="BiDirectedEdgeUIConfig-166"><a href="#BiDirectedEdgeUIConfig-166"><span class="linenos">166</span></a>        <span class="n">style</span><span class="o">=</span><span class="s2">"solid"</span><span class="p">,</span>
-</span><span id="BiDirectedEdgeUIConfig-167"><a href="#BiDirectedEdgeUIConfig-167"><span class="linenos">167</span></a>        <span class="n">animated</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="BiDirectedEdgeUIConfig-168"><a href="#BiDirectedEdgeUIConfig-168"><span class="linenos">168</span></a>        <span class="n">marker_start</span><span class="o">=</span><span class="s2">"ArrowClosed"</span><span class="p">,</span>
-</span><span id="BiDirectedEdgeUIConfig-169"><a href="#BiDirectedEdgeUIConfig-169"><span class="linenos">169</span></a>        <span class="n">marker_end</span><span class="o">=</span><span class="s2">"ArrowClosed"</span><span class="p">,</span>
-</span><span id="BiDirectedEdgeUIConfig-170"><a href="#BiDirectedEdgeUIConfig-170"><span class="linenos">170</span></a>    <span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="BiDirectedEdgeUIConfig-161"><a href="#BiDirectedEdgeUIConfig-161"><span class="linenos">161</span></a><span class="k">class</span><span class="w"> </span><span class="nc">BiDirectedEdgeUIConfig</span><span class="p">(</span><span class="n">EdgeTypeConfig</span><span class="p">):</span>
+</span><span id="BiDirectedEdgeUIConfig-162"><a href="#BiDirectedEdgeUIConfig-162"><span class="linenos">162</span></a>    <span class="n">edge_type</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">BiDirectedEdge</span><span class="p">()</span><span class="o">.</span><span class="n">name</span>
+</span><span id="BiDirectedEdgeUIConfig-163"><a href="#BiDirectedEdgeUIConfig-163"><span class="linenos">163</span></a>
+</span><span id="BiDirectedEdgeUIConfig-164"><a href="#BiDirectedEdgeUIConfig-164"><span class="linenos">164</span></a>    <span class="n">default_ui_config</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">EdgeUIConfig</span><span class="p">]</span> <span class="o">=</span> <span class="n">EdgeUIConfig</span><span class="p">(</span>
+</span><span id="BiDirectedEdgeUIConfig-165"><a href="#BiDirectedEdgeUIConfig-165"><span class="linenos">165</span></a>        <span class="n">label_field</span><span class="o">=</span><span class="s2">"direct_effect"</span><span class="p">,</span>
+</span><span id="BiDirectedEdgeUIConfig-166"><a href="#BiDirectedEdgeUIConfig-166"><span class="linenos">166</span></a>        <span class="n">color</span><span class="o">=</span><span class="s2">"#333"</span><span class="p">,</span>
+</span><span id="BiDirectedEdgeUIConfig-167"><a href="#BiDirectedEdgeUIConfig-167"><span class="linenos">167</span></a>        <span class="n">width</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+</span><span id="BiDirectedEdgeUIConfig-168"><a href="#BiDirectedEdgeUIConfig-168"><span class="linenos">168</span></a>        <span class="n">style</span><span class="o">=</span><span class="s2">"solid"</span><span class="p">,</span>
+</span><span id="BiDirectedEdgeUIConfig-169"><a href="#BiDirectedEdgeUIConfig-169"><span class="linenos">169</span></a>        <span class="n">animated</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="BiDirectedEdgeUIConfig-170"><a href="#BiDirectedEdgeUIConfig-170"><span class="linenos">170</span></a>        <span class="n">marker_start</span><span class="o">=</span><span class="s2">"ArrowClosed"</span><span class="p">,</span>
+</span><span id="BiDirectedEdgeUIConfig-171"><a href="#BiDirectedEdgeUIConfig-171"><span class="linenos">171</span></a>        <span class="n">marker_end</span><span class="o">=</span><span class="s2">"ArrowClosed"</span><span class="p">,</span>
+</span><span id="BiDirectedEdgeUIConfig-172"><a href="#BiDirectedEdgeUIConfig-172"><span class="linenos">172</span></a>    <span class="p">)</span>
 </span></pre></div>
 
 
