@@ -360,9 +360,9 @@ class TimeseriesSampleGenerator(AbstractSampleGenerator):
         row_start = n
         col_start = 0
         for i in range(1, num_matrices):
-            block_diag[
-                row_start : row_start + n, col_start : col_start + n
-            ] = torch.eye(n)
+            block_diag[row_start : row_start + n, col_start : col_start + n] = (
+                torch.eye(n)
+            )
             row_start += n
             col_start += n
 

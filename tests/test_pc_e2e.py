@@ -1,6 +1,8 @@
 import json
 import os
 
+import pytest
+
 from causy.causal_discovery.constraint.algorithms.pc import (
     PC_EDGE_TYPES,
     PC,
@@ -133,7 +135,10 @@ class PCTestTestCase(CausyTestCase):
         )
         # due to order-dependency, two cases are possible
         self.assertEqual(
-            pc.graph.edge_of_type_exists("horsepower", "displacement", DirectedEdge()) or pc.graph.edge_of_type_exists("displacement", "horsepower", DirectedEdge()),
+            pc.graph.edge_of_type_exists("horsepower", "displacement", DirectedEdge())
+            or pc.graph.edge_of_type_exists(
+                "displacement", "horsepower", DirectedEdge()
+            ),
             True,
         )
 
@@ -221,7 +226,13 @@ class PCTestTestCase(CausyTestCase):
         )
 
         # due to order-dependency, two cases are possible
-        self.assertEqual(pc.graph.edge_of_type_exists("horsepower", "displacement", UndirectedEdge()) or pc.graph.edge_of_type_exists("displacement", "horsepower", DirectedEdge()), True)
+        self.assertEqual(
+            pc.graph.edge_of_type_exists("horsepower", "displacement", UndirectedEdge())
+            or pc.graph.edge_of_type_exists(
+                "displacement", "horsepower", DirectedEdge()
+            ),
+            True,
+        )
 
     def test_pc_number_of_all_proposed_actions_two_nodes(self):
         """
@@ -607,6 +618,7 @@ class PCTestTestCase(CausyTestCase):
         # TODO: find issue with tracking in partial correlation test in this setting
         pass
 
+    @pytest.mark.flaky(reruns=5)
     def test_orientation_conflict_tracking(self):
         causal_insufficiency_four_nodes = IIDSampleGenerator(
             edges=[

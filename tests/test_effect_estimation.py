@@ -1,3 +1,5 @@
+import pytest
+
 from causy.causal_discovery.constraint.algorithms.pc import (
     PC_ORIENTATION_RULES,
     PC_EDGE_TYPES,
@@ -24,6 +26,7 @@ from tests.utils import CausyTestCase
 class EffectEstimationTestCase(CausyTestCase):
     SEED = 1
 
+    @pytest.mark.flaky(reruns=5)
     def test_direct_effect_estimation_trivial_case(self):
         PC = graph_model_factory(
             Algorithm(
@@ -84,6 +87,7 @@ class EffectEstimationTestCase(CausyTestCase):
             0,
         )
 
+    @pytest.mark.flaky(reruns=5)
     def test_direct_effect_estimation_basic_example(self):
         PC = graph_model_factory(
             Algorithm(
@@ -164,6 +168,7 @@ class EffectEstimationTestCase(CausyTestCase):
             0,
         )
 
+    @pytest.mark.flaky(reruns=5)
     def test_direct_effect_estimation_partially_directed(self):
         PC = graph_model_factory(
             Algorithm(

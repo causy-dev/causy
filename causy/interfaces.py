@@ -347,16 +347,18 @@ class PipelineStepInterface(ABC, BaseModel, Generic[PipelineStepInterfaceType]):
     chunk_size_parallel_processing: IntegerParameter = (
         1  # chunk size for parallel processing
     )
-    parallel: BoolParameter = True  # if True, the pipeline step will be executed in parallel (only works non synchronous)
+    parallel: BoolParameter = (
+        True  # if True, the pipeline step will be executed in parallel (only works non synchronous)
+    )
 
     display_name: Optional[StringParameter] = None  # display name of the pipeline step
 
-    needs_unapplied_actions: Optional[
-        BoolParameter
-    ] = False  # if True, the pipeline step needs unapplied actions to be passed to it
-    apply_synchronous: Optional[
-        BoolParameter
-    ] = False  # if True, the result of the pipeline step will be applied synchronously (only works non chunked and non parallel)
+    needs_unapplied_actions: Optional[BoolParameter] = (
+        False  # if True, the pipeline step needs unapplied actions to be passed to it
+    )
+    apply_synchronous: Optional[BoolParameter] = (
+        False  # if True, the result of the pipeline step will be applied synchronously (only works non chunked and non parallel)
+    )
 
     def __init__(
         self,

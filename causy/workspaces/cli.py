@@ -839,9 +839,11 @@ def diff(experiment_names: List[str], only_differences: bool = False):
         table.add_row(
             *[f"{first_element.u.name} - {first_element.v.name}"]
             + [
-                f"{row[experiment].edge_type.STR_REPRESENTATION}"
-                if row[experiment]
-                else ""
+                (
+                    f"{row[experiment].edge_type.STR_REPRESENTATION}"
+                    if row[experiment]
+                    else ""
+                )
                 for experiment in resolved_experiments
             ],
             style="green" if all_elements_same else "red",

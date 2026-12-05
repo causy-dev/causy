@@ -13,7 +13,6 @@ from causy.interfaces import (
 from causy.models import ComparisonSettings, TestResultAction, TestResult
 from causy.variables import IntegerParameter, BoolParameter, StringParameter
 
-
 # theory for all orientation rules with pictures:
 # https://hpi.de/fileadmin/user_upload/fachgebiete/plattner/teaching/CausalInference/2019/Introduction_to_Constraint-Based_Causal_Structure_Learning.pdf
 

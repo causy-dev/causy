@@ -5,7 +5,6 @@ from typing import Any, Union, TypeVar, Generic, Optional, List, Dict
 
 from pydantic import BaseModel, computed_field
 
-
 VariableInterfaceType = TypeVar("VariableInterfaceType")
 
 VariableType = Union[str, int, float, bool]

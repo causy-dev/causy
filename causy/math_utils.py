@@ -2,7 +2,6 @@ import logging
 from scipy import stats as scipy_stats
 import math
 
-
 logger = logging.getLogger(__name__)
 
 

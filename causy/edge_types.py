@@ -151,7 +151,9 @@ class UndirectedEdgeUIConfig(EdgeTypeConfig):
 
 class BiDirectedEdge(EdgeTypeInterface, Generic[EdgeTypeInterfaceType]):
     name: str = EdgeTypeEnum.BIDIRECTED.name
-    IS_DIRECTED: bool = False  # This is a bi-directed edge - so it is not directed in the traditional sense
+    IS_DIRECTED: bool = (
+        False  # This is a bi-directed edge - so it is not directed in the traditional sense
+    )
     STR_REPRESENTATION: str = "<->"  # u <-> v
 
 
